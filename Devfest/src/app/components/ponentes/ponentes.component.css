@@ -1,0 +1,24 @@
+.encabezado { margin-bottom: 1.5rem; }
+.intro { font-size: 1.12rem; color: var(--texto-suave); margin: 0; }
+.rejilla { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ponente {
+  --c: var(--azul); --c-suave: var(--azul-suave); --c-fondo: var(--azul-fondo);
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+  background: #fff; border: 1px solid var(--borde); border-radius: 1.6rem; padding: 0 1.5rem 1.6rem; box-shadow: var(--sombra);
+  transition: transform .25s, box-shadow .25s;
+}
+.ponente:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+.ponente--rojo { --c: var(--rojo); --c-suave: var(--rojo-suave); --c-fondo: var(--rojo-fondo); }
+.ponente--verde { --c: var(--verde); --c-suave: var(--verde-suave); --c-fondo: var(--verde-fondo); }
+.ponente__banda { align-self: stretch; height: 90px; margin: 0 -1.5rem; background: linear-gradient(135deg, var(--c-suave), #fff); border-bottom: 3px solid var(--c-fondo); }
+img, .iniciales { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: -60px auto .8rem; border: 5px solid #fff; box-shadow: 0 0 0 2px var(--c-fondo), var(--sombra); display: grid; place-items: center; background: #fff; }
+.iniciales { background: var(--c-fondo); color: #fff; font-size: 2.3rem; font-weight: 700; }
+h2 { font-size: 1.3rem; margin-bottom: .2rem; }
+.cargo { color: var(--texto-suave); font-size: .95rem; margin-bottom: 1rem; }
+.conferencia { background: var(--c-suave); border-radius: 1rem; padding: .8rem 1rem; font-weight: 600; margin-bottom: 1.2rem; width: 100%; font-size: .98rem; }
+.conferencia span { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--c); margin-bottom: .2rem; }
+.acciones { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin-top: auto; }
+.acciones .boton { font-size: .88rem; padding: .5rem 1rem; background: var(--c); border-color: var(--c); }
+.acciones .boton:hover { background: var(--c); filter: brightness(.92); }
+.acciones .boton--claro { background: #fff; color: var(--c); }
+.acciones .boton--claro:hover { background: var(--c-suave); filter: none; }

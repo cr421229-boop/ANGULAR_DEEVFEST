@@ -1,0 +1,149 @@
+@let c = datos();
+<div class="pagina tema-{{ c.color }}">
+  <header class="cabecera aparecer">
+    <div class="cabecera__interior">
+      <div class="cabecera__texto">
+        <p class="etiqueta"><span class="etiqueta__num">{{ c.numero }}</span> Conferencia {{ c.numero }} de 3</p>
+        <h1>{{ c.titulo }}</h1>
+        <p class="tema">{{ c.tema }}</p>
+        <div class="enlaces">
+          <a class="boton" [href]="c.enlace" target="_blank" rel="noopener noreferrer">
+            Página oficial de la conferencia <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+        </div>
+      </div>
+      <aside class="expositor" aria-label="Expositor">
+        @if (fotoExpositor()) {
+          <img [src]="c.imagen" [alt]="'Fotografía de ' + c.expositor" (error)="fotoExpositor.set(false)" referrerpolicy="no-referrer" />
+        } @else {
+          <span class="expositor__iniciales" aria-hidden="true">{{ iniciales() }}</span>
+        }
+        <p class="expositor__nombre">{{ c.expositor }}</p>
+        <p class="expositor__cargo">{{ c.cargo }}</p>
+      </aside>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <div class="pestanas" role="tablist" [attr.aria-label]="'Apartados de la conferencia ' + c.numero">
+      @for (p of pestanas; track p.id; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          class="pestana"
+          [id]="idPestana(p.id)"
+          [attr.aria-selected]="activa() === p.id"
+          [attr.aria-controls]="'panel-' + c.numero"
+          [attr.tabindex]="activa() === p.id ? 0 : -1"
+          (click)="elegir(p.id)"
+          (keydown)="teclas($event, i)"
+        >
+          <span class="pestana__icono" aria-hidden="true">{{ p.icono }}</span>
+          {{ p.texto }}
+        </button>
+      }
+    </div>
+
+    <section class="panel" role="tabpanel" [id]="'panel-' + c.numero" [attr.aria-labelledby]="idPestana(activa())">
+      @if (activa() !== 'galeria') {
+        <h2 class="titulo-panel">
+          <span class="titulo-panel__icono" aria-hidden="true">{{ actual().icono }}</span>
+          @switch (activa()) {
+            @case ('resumen') { Resumen: ¿de qué trató? }
+            @case ('partes') { Partes importantes }
+            @case ('palabras') { Palabras clave }
+            @case ('tecnologias') { Tecnologías y herramientas }
+            @case ('aprendizajes') { Aprendizajes }
+            @case ('reflexion') { Conclusiones }
+          }
+        </h2>
+      }
+
+      @switch (activa()) {
+        @case ('resumen') {
+          <div class="resumen aparecer">
+            @for (p of c.resumen; track $index) {
+              <p [class.resumen__destacado]="$index === 0">{{ p }}</p>
+            }
+          </div>
+        }
+        @case ('partes') {
+          <div class="partes aparecer">
+            @for (b of c.partes; track b.titulo; let i = $index) {
+              <details class="parte" [open]="i === 0">
+                <summary>
+                  <span class="parte__num">{{ i + 1 }}</span>
+                  <span class="parte__titulo">{{ b.titulo }}</span>
+                </summary>
+                <div class="parte__texto">
+                  @for (t of b.texto; track $index) {
+                    <p>{{ t }}</p>
+                  }
+                </div>
+              </details>
+            }
+          </div>
+        }
+        @case ('palabras') {
+          <dl class="rejilla aparecer">
+            @for (t of c.palabras; track t.nombre) {
+              <div class="palabra">
+                <dt><span class="palabra__letra" aria-hidden="true">{{ t.nombre[0] }}</span>{{ t.nombre }}</dt>
+                <dd>{{ t.definicion }}</dd>
+              </div>
+            }
+          </dl>
+        }
+        @case ('tecnologias') {
+          <ul class="rejilla rejilla--lista aparecer">
+            @for (t of c.tecnologias; track t.nombre) {
+              <li class="tecnologia">
+                <h3>{{ t.nombre }}</h3>
+                @if (t.etiqueta) {
+                  <p class="insignia">{{ t.etiqueta }}</p>
+                }
+                <p class="tecnologia__rotulo">Qué es</p>
+                <p>{{ t.queEs }}</p>
+                <p class="tecnologia__rotulo">Relación con la conferencia</p>
+                <p>{{ t.relacion }}</p>
+              </li>
+            }
+          </ul>
+        }
+        @case ('aprendizajes') {
+          <ol class="rejilla rejilla--lista aprendizajes aparecer">
+            @for (a of c.aprendizajes; track a.titulo; let i = $index) {
+              <li class="aprendizaje">
+                <span class="aprendizaje__num" aria-hidden="true">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+                <h3>{{ a.titulo }}</h3>
+                @for (t of a.texto; track $index) {
+                  <p>{{ t }}</p>
+                }
+              </li>
+            }
+          </ol>
+        }
+        @case ('reflexion') {
+          <div class="conclusiones aparecer">
+            @for (p of c.reflexion; track $index) {
+              <p>{{ p }}</p>
+            }
+          </div>
+        }
+        @case ('galeria') {
+          <app-galeria [conferencia]="c.numero" />
+        }
+      }
+    </section>
+
+    <nav class="pie-pagina" aria-label="Navegación entre conferencias">
+      <a class="boton boton--claro" routerLink="/">← Inicio</a>
+      @if (c.numero > 1) {
+        <a class="boton boton--claro" [routerLink]="'/conferencia-' + (c.numero - 1)">← Conferencia {{ c.numero - 1 }}</a>
+      }
+      @if (c.numero < 3) {
+        <a class="boton boton--claro" [routerLink]="'/conferencia-' + (c.numero + 1)">Conferencia {{ c.numero + 1 }} →</a>
+      }
+    </nav>
+  </div>
+</div>

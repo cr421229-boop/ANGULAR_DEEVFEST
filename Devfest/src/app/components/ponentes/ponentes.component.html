@@ -1,0 +1,27 @@
+<section class="contenedor" aria-labelledby="titulo-ponentes">
+  <header class="encabezado aparecer">
+    <h1 id="titulo-ponentes">Ponentes</h1>
+    <p class="intro">Las tres personas que presentaron las conferencias.</p>
+  </header>
+  <ul class="rejilla">
+    @for (c of conferencias; track c.numero) {
+      <li class="ponente ponente--{{ c.color }} aparecer" [style.animation-delay]="c.numero * 80 + 'ms'">
+        <div class="ponente__banda" aria-hidden="true"></div>
+        @if (!sinFoto().includes(c.numero)) {
+          <img [src]="c.imagen" [alt]="'Fotografía de ' + c.expositor" referrerpolicy="no-referrer" (error)="marcarSinFoto(c.numero)" />
+        } @else {
+          <span class="iniciales" aria-hidden="true">{{ iniciales(c.expositor) }}</span>
+        }
+        <h2>{{ c.expositor }}</h2>
+        <p class="cargo">{{ c.cargo }}</p>
+        <p class="conferencia"><span>Conferencia {{ c.numero }}</span>{{ c.titulo }}</p>
+        <div class="acciones">
+          <a class="boton" [routerLink]="'/' + c.ruta">Ver conferencia</a>
+          <a class="boton boton--claro" [href]="c.enlace" target="_blank" rel="noopener noreferrer">
+            Página oficial <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,44 @@
+:root {
+  --azul: #1967d2; --azul-fondo: #4285f4; --azul-suave: #e8f0fe;
+  --rojo: #c5221f; --rojo-fondo: #ea4335; --rojo-suave: #fce8e6;
+  --verde: #137333; --verde-fondo: #34a853; --verde-suave: #e6f4ea;
+  --amarillo: #fbbc04; --amarillo-texto: #8a5a00; --amarillo-suave: #fef7e0;
+  --texto: #202124; --texto-suave: #5f6368; --borde: #e3e6ea;
+  --gris-claro: #f6f8fb; --blanco: #fff;
+  --sombra: 0 1px 2px rgba(60, 64, 67, .08), 0 4px 14px rgba(60, 64, 67, .06);
+  --sombra-alta: 0 2px 4px rgba(60, 64, 67, .08), 0 14px 32px rgba(60, 64, 67, .12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.0625rem; line-height: 1.7; color: var(--texto); background: #fbfcfe;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 .6rem; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--azul); }
+img, video { max-width: 100%; }
+:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem; }
+.tarjeta {
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: 1.25rem; padding: 1.4rem;
+  box-shadow: var(--sombra); transition: transform .25s, box-shadow .25s;
+}
+.tarjeta:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); }
+.boton {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.2rem; border-radius: 999px;
+  border: 1.5px solid var(--azul); background: var(--azul); color: #fff; font: inherit; font-size: .95rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.boton:hover { transform: translateY(-2px); box-shadow: var(--sombra); background: #1557b0; }
+.boton--claro { background: #fff; color: var(--azul); }
+.boton--claro:hover { background: var(--azul-suave); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.aparecer { animation: aparecer .5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,50 @@
+<a class="saltar" href="#contenido-principal" (click)="$event.preventDefault(); contenido.focus()">Saltar al contenido</a>
+
+<header class="encabezado">
+  <div class="encabezado__interior">
+    <a class="marca" routerLink="/" (click)="cerrarMenu()" aria-label="DevFest Bogotá 2026, ir al inicio">
+      <span class="marca__puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="marca__texto"><strong>DevFest Bogotá 2026</strong></span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-boton"
+      [attr.aria-expanded]="menuAbierto"
+      aria-controls="menu-principal"
+      (click)="alternarMenu()"
+    >
+      <span aria-hidden="true">{{ menuAbierto ? '✕' : '☰' }}</span>
+      <span class="menu-boton__texto">Menú</span>
+    </button>
+
+    <nav id="menu-principal" class="menu" [class.menu--abierto]="menuAbierto" aria-label="Principal">
+      <ul>
+        @for (e of enlaces; track e.ruta) {
+          <li>
+            <a
+              [routerLink]="e.ruta"
+              routerLinkActive="activo"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: e.exacto }"
+              (click)="cerrarMenu()"
+              >{{ e.texto }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido-principal" #contenido tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <p>
+    Resumen personal de
+    <a href="https://devfest26.gdgbogota.com/" target="_blank" rel="noopener noreferrer">DevFest Bogotá 2026 <span class="sr-only">(se abre en una pestaña nueva)</span></a>.
+    Proyecto académico independiente: no pertenece a Google ni a los organizadores del evento.
+  </p>
+</footer>
